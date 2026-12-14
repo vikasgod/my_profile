@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { MotionConfig, motion } from "framer-motion";
 import {
   ArrowDown,
@@ -72,8 +73,8 @@ function HomePage() {
           <motion.p className="hero-kicker" variants={fadeUp}>
             HELLO, I'M
           </motion.p>
-          <motion.h1 variants={fadeUp}>
-            Vikas G <span>God.</span>
+          <motion.h1 className="heading" variants={fadeUp}>
+            Vikas G. <span>God</span>
           </motion.h1>
           <motion.h3 variants={fadeUp}>Full Stack Developer</motion.h3>
           <motion.p className="hero-text" variants={fadeUp}>
@@ -114,7 +115,10 @@ function HomePage() {
         >
           <div className="orbit-ring ring-one" />
           <div className="orbit-ring ring-two" />
-          <div className="code-card">
+          <div className="hero-photo">
+            <img src="/profile-vikas.jpeg" alt="Vikas G God" />
+          </div>
+          <div className="code-card hero-code-card">
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -128,7 +132,7 @@ function HomePage() {
                 <pre>{`const developer = {
   name: "Vikas G God",
   role: "Full Stack Developer",
-  experience: "4+ years",
+  experience: "4.5+ years",
   stack: [
     "React", "Next.js",
     "Node.js", "MongoDB"
@@ -274,9 +278,9 @@ function HomePage() {
               <h3>{p.title}</h3>
               <span className="stack">{p.stack}</span>
               <p>{p.description}</p>
-              <div className="project-link">
+              <Link className="project-link" to={`/projects/${p.slug}`}>
                 View project details <ArrowUpRight size={17} />
-              </div>
+              </Link>
             </motion.article>
           ))}
         </div>

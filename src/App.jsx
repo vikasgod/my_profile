@@ -5,6 +5,8 @@ import HomePage from "./components/HomePage";
 import AboutUs from "./components/AboutUs";
 import ContactUs from "./components/ContactUs";
 import Blog from "./components/Blog";
+import ProjectList from "./components/ProjectList";
+import ProjectDetails from "./components/ProjectDetails";
 
 function AppLayout() {
   const [menu, setMenu] = useState(false);
@@ -26,6 +28,9 @@ function AppLayout() {
             </NavLink>
             <NavLink to="/about-us" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")} onClick={() => setMenu(false)}>
               About Us
+            </NavLink>
+            <NavLink to="/projects" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")} onClick={() => setMenu(false)}>
+              Projects
             </NavLink>
             <NavLink to="/contact-us" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")} onClick={() => setMenu(false)}>
               Contact Us
@@ -50,6 +55,8 @@ function AppLayout() {
         <Route path="/" element={<HomePage />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/contact-us" element={<ContactUs />} />
+        <Route path="/projects" element={<ProjectList />} />
+        <Route path="/projects/:slug" element={<ProjectDetails />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<Blog />} />
       </Routes>
