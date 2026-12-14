@@ -874,7 +874,7 @@ img {
   padding: 54px 40px;
   border-radius: 28px;
   border: 1px solid rgba(126, 247, 200, 0.15);
-  background: linear-gradient(135deg, rgba(14, 19, 28, 0.96), rgba(12, 17, 25, 0.96));
+  background: linear-gradient(135deg, rgba(180, 183, 190, 0.96), rgba(193, 207, 229, 0.96));
   box-shadow: var(--shadow);
 }
 
