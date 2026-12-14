@@ -176,7 +176,7 @@ function HomePage() {
             variants={staggerIn}
           >
             <motion.div className="stat" variants={fadeUp}>
-              <strong>4+</strong>
+              <strong>4.5+</strong>
               <span>Years Experience</span>
             </motion.div>
             <motion.div className="stat" variants={fadeUp}>
