@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 const blogPosts = [
   {
     slug: "modern-dashboards-with-react",
+    image: "/blog/7947954.jpg",
+    imageAlt: "Analytics dashboard with bar charts and trend lines",
     category: "Frontend",
     title: "Building modern dashboards with React and clean UX",
     date: "May 18, 2026",
@@ -43,6 +45,8 @@ const blogPosts = [
   },
   {
     slug: "scalable-architecture-for-client-projects",
+    image: "/blog/5408005.jpg",
+    imageAlt: "A row of server racks in a data center",
     category: "Engineering",
     title: "Why scalable architecture matters in client projects",
     date: "April 12, 2026",
@@ -80,6 +84,8 @@ const blogPosts = [
   },
   {
     slug: "idea-to-live-deployment-workflow",
+    image: "/blog/3782233.jpg",
+    imageAlt: "Project planning notes pinned to a board",
     category: "Workflow",
     title: "From product idea to live deployment: my workflow",
     date: "March 06, 2026",
@@ -117,6 +123,8 @@ const blogPosts = [
   },
   {
     slug: "razorpay-payment-gateway-integration",
+    image: "/blog/7620575.jpg",
+    imageAlt: "A person holding a payment card at a laptop",
     category: "Payments",
     title: "Razorpay integration: a complete, secure payment flow",
     date: "October 03, 2026",
@@ -251,6 +259,8 @@ await markOrderVerified(storedOrder.id, paymentId);`
   },
   {
     slug: "deploy-react-vite-app-on-vercel",
+    image: "/blog/6424590.jpg",
+    imageAlt: "Code editor open on a laptop",
     category: "Deployment",
     title: "Deploy a React and Vite app to Vercel, step by step",
     date: "October 03, 2026",
@@ -379,11 +389,7 @@ function Blog() {
             <p className="article-deck">{post.summary}</p>
           </header>
 
-          <div className="article-art" aria-hidden="true">
-            <span className="article-art-index">FIELD NOTES / {String(blogPosts.indexOf(post) + 1).padStart(2, "0")}</span>
-            <div className="article-art-lines"><i /><i /><i /><i /></div>
-            <span className="article-art-word">{post.category}</span>
-          </div>
+          <img className="article-art" src={post.image} alt={post.imageAlt} width="1280" height="720" />
 
           <div className="article-body">
             <p className="article-intro">{post.intro}</p>
@@ -429,10 +435,7 @@ function Blog() {
             transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
           >
             <Link className="blog-card-link" to={`/blog/${item.slug}`} aria-label={`Read ${item.title}`}>
-              <div className={`blog-cover blog-cover-${index + 1}`}>
-                <span>FIELD NOTES / 0{index + 1}</span>
-                <div className="blog-cover-mark">{String(index + 1).padStart(2, "0")}</div>
-              </div>
+              <img className="blog-cover" src={item.image} alt="" width="1280" height="720" loading={index < 2 ? "eager" : "lazy"} />
               <div className="blog-card-content">
                 <div className="blog-card-meta"><span className="blog-date">{item.category}</span><span>{item.date}</span></div>
                 <h2>{item.title}</h2>

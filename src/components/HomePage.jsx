@@ -116,7 +116,7 @@ function HomePage() {
           <div className="orbit-ring ring-one" />
           <div className="orbit-ring ring-two" />
           <div className="hero-photo">
-            <img src="/profile-vikas.jpeg" alt="Vikas G God" />
+            <img src="/profile-vikas.png" alt="Vikas G God" />
           </div>
           <div className="code-card hero-code-card">
               <motion.div
@@ -180,7 +180,7 @@ function HomePage() {
               <span>Years Experience</span>
             </motion.div>
             <motion.div className="stat" variants={fadeUp}>
-              <strong>8+</strong>
+              <strong>{projects.length}</strong>
               <span>Featured Projects</span>
             </motion.div>
             <motion.div className="stat" variants={fadeUp}>
@@ -237,7 +237,7 @@ function HomePage() {
               <div className="timeline-card">
                 <div className="card-top">
                   <div>
-                    <span className="mini-label">{item.period}</span>
+                    {item.period && <span className="mini-label">{item.period}</span>}
                     <h3>{item.role}</h3>
                     <h4>{item.company}</h4>
                   </div>
