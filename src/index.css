@@ -738,6 +738,73 @@ img {
   line-height: 1.8;
 }
 
+.experience-more {
+  display: none;
+}
+
+html:has(.experience-dialog[open]) {
+  overflow: hidden;
+}
+
+.experience-dialog {
+  width: min(460px, 92vw);
+  max-height: 85vh;
+  max-height: 85dvh;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface-strong);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.experience-dialog::backdrop {
+  background: rgb(3 7 18 / 72%);
+  backdrop-filter: blur(5px);
+}
+
+.experience-content {
+  padding: 20px;
+}
+
+.experience-content .card-top {
+  align-items: center;
+}
+
+.experience-content .icon-btn {
+  flex: 0 0 44px;
+  height: 44px;
+}
+
+.experience-content li + li {
+  margin-top: 10px;
+}
+
+@media (max-width: 760px) {
+  .timeline-card > ul {
+    display: none;
+  }
+
+  .timeline-card {
+    padding: 18px 16px 8px;
+  }
+
+  .experience-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent-strong);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1641,6 +1708,40 @@ footer button {
   }
 }
 
+@media (max-width: 920px) and (prefers-reduced-motion: no-preference) {
+  .skill {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .skill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 20%, var(--accent) 50%, transparent 80%);
+    opacity: 0.2;
+    transform: translateX(-100%);
+    animation: skill-shine 4s ease-in-out var(--skill-delay) infinite;
+  }
+
+  .skill svg {
+    animation: skill-pulse 4s ease-in-out var(--skill-delay) infinite;
+  }
+}
+
+@keyframes skill-shine {
+  0% { transform: translateX(-100%); }
+  34%, 100% { transform: translateX(100%); }
+}
+
+@keyframes skill-pulse {
+  0%, 32%, 100% { transform: scale(1); }
+  12% { transform: scale(1.35); }
+}
+
 @media (max-width: 560px) {
   .nav {
     padding: 0 16px;
@@ -1686,8 +1787,34 @@ footer button {
     display: none;
   }
 
+  #skills .section-head {
+    margin-bottom: 20px;
+  }
+
   .skills-grid {
-    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .skill {
+    gap: 7px;
+    padding: 13px clamp(8px, 2.6vw, 14px);
+    border-radius: 12px;
+  }
+
+  .skill > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .skill strong {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    margin-bottom: 3px;
+  }
+
+  .skill small {
+    font-size: 0.75rem;
+    line-height: 1.4;
   }
 
   .contact-box {
@@ -1699,8 +1826,8 @@ footer button {
   }
 
   #experience .timeline-card::before {
-    right: -166px;
-    opacity: 0.18;
+    right: -128px;
+    opacity: 0.28;
   }
 
   .heading{

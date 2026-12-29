@@ -15,6 +15,7 @@ import {
   Rocket,
   Sparkles,
   Linkedin,
+  X,
 } from "lucide-react";
 import { skills, experience, projects, education } from "../data/portfolioData";
 
@@ -48,6 +49,52 @@ function Section({ id, eyebrow, title, children }) {
       </motion.div>
       {children}
     </section>
+  );
+}
+
+function ExperienceDetails({ item, index }) {
+  const dialog = React.useRef(null);
+  const titleId = `experience-title-${index}`;
+  const points = (
+    <ul>
+      {item.points.map((point) => <li key={point}>{point}</li>)}
+    </ul>
+  );
+
+  return (
+    <>
+      {points}
+      <button
+        type="button"
+        className="experience-more"
+        aria-haspopup="dialog"
+        aria-label={`Read More about ${item.company}`}
+        onClick={() => dialog.current.showModal()}
+      >
+        Read More <ArrowUpRight size={16} />
+      </button>
+      <dialog
+        ref={dialog}
+        className="experience-dialog"
+        aria-labelledby={titleId}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current.close();
+        }}
+      >
+        <div className="experience-content">
+          <div className="card-top">
+            <span className="mini-label">{item.period}</span>
+            <button type="button" className="icon-btn" aria-label="Close details"
+              onClick={() => dialog.current.close()}>
+              <X size={18} />
+            </button>
+          </div>
+          <h3 id={titleId}>{item.role}</h3>
+          <h4>{item.company}</h4>
+          {points}
+        </div>
+      </dialog>
+    </>
   );
 }
 
@@ -201,6 +248,7 @@ function HomePage() {
             <motion.div
               className="skill"
               key={name}
+              style={{ "--skill-delay": `${(i % 8) * 0.22}s` }}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -243,11 +291,7 @@ function HomePage() {
                   </div>
                   <BriefcaseBusiness size={22} />
                 </div>
-                <ul>
-                  {item.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+                <ExperienceDetails item={item} index={i} />
               </div>
             </motion.article>
           ))}
