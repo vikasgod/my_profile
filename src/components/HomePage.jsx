@@ -318,6 +318,17 @@ function HomePage() {
           viewport={{ once: true }}
           variants={fadeUp}
         >
+          <svg className="contact-waves" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+            {Array.from({ length: 15 }, (_, i) => (
+              <g key={i} style={{ "--wave-index": i }}>
+                <path
+                  id={`contact-wave-${i}`}
+                  d={`M-10 ${300 + i * 6} C210 ${350 - i * 22} 320 ${-90 + i * 34} 610 ${80 + i * 7}`}
+                />
+                {i % 3 === 0 && <use href={`#contact-wave-${i}`} />}
+              </g>
+            ))}
+          </svg>
           <span className="eyebrow">06 — CONTACT</span>
           <h2>
             Let's build something

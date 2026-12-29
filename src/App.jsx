@@ -10,7 +10,7 @@ import ProjectDetails from "./components/ProjectDetails";
 
 function AppLayout() {
   const [menu, setMenu] = useState(false);
-  const [light, setLight] = useState(true);
+  const [light, setLight] = useState(false);
   const navigate = useNavigate();
 
   return (

@@ -17,11 +17,11 @@
 }
 
 .app.light {
-  --bg: #f4f7fb;
-  --bg-soft: #edf2fb;
+  --bg: #fff5f8;
+  --bg-soft: #ffedf3;
   --surface: rgba(255, 255, 255, 0.86);
   --surface-strong: #ffffff;
-  --surface-alt: #eef4ff;
+  --surface-alt: #ffe8f0;
   --text: #111827;
   --muted: #536174;
   --line: rgba(15, 23, 42, 0.09);
@@ -38,6 +38,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 75px;
 }
 
 body {
@@ -79,7 +80,7 @@ img {
   color: var(--text);
   transition: background 0.25s ease, color 0.25s ease;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .noise {
@@ -101,7 +102,7 @@ img {
 }
 
 .app.light .nav-wrap {
-  background: rgba(244, 247, 251, 0.8);
+  background: rgba(255, 245, 248, 0.85);
 }
 
 .nav {
@@ -869,25 +870,120 @@ img {
 }
 
 .contact-box {
+  --glow-one: #7ef7c836;
+  --glow-two: #8ea5ff3d;
+  isolation: isolate;
   position: relative;
   overflow: hidden;
   padding: 54px 40px;
   border-radius: 28px;
   border: 1px solid rgba(126, 247, 200, 0.15);
-  background: linear-gradient(135deg, rgba(180, 183, 190, 0.96), rgba(193, 207, 229, 0.96));
+  background: linear-gradient(135deg, var(--surface-strong), var(--surface-alt));
   box-shadow: var(--shadow);
 }
 
+.app.light .contact-box {
+  --glow-one: #ff85b94d;
+  --glow-two: #bb94ff40;
+}
+
+.contact-box::before,
 .contact-box::after {
   content: "";
+  pointer-events: none;
   position: absolute;
-  right: -70px;
-  top: -80px;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: rgba(126, 247, 200, 0.12);
-  filter: blur(60px);
+  z-index: -1;
+  width: clamp(260px, 42vw, 520px);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--glow-one), transparent);
+}
+
+.contact-box::before {
+  top: -35%;
+  right: -10%;
+}
+
+.contact-box::after {
+  bottom: -45%;
+  right: 15%;
+  background: radial-gradient(closest-side, var(--glow-two), transparent);
+}
+
+.contact-waves {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 58%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--accent);
+  mask-image: linear-gradient(to right, transparent, black 42%);
+}
+
+.contact-waves g:nth-child(even) {
+  stroke: var(--accent-2);
+}
+
+.app.light .contact-waves {
+  stroke: #de438e;
+}
+
+.app.light .contact-waves g:nth-child(even) {
+  stroke: #9052db;
+}
+
+.contact-waves path {
+  stroke-opacity: 0.38;
+}
+
+.contact-waves use {
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 180;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+@media (max-width: 760px) {
+  .contact-waves {
+    top: auto;
+    width: 85%;
+    height: 36%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-waves g {
+    animation: contact-swell 3s ease-in-out infinite alternate;
+    animation-delay: calc(var(--wave-index) * -0.23s);
+  }
+
+  .contact-waves use {
+    animation: contact-flow 2s linear infinite;
+    animation-delay: calc(var(--wave-index) * -0.17s);
+  }
+
+  .contact-box::before {
+    animation: contact-drift 4s ease-in-out infinite alternate;
+  }
+
+  .contact-box::after {
+    animation: contact-drift 5s ease-in-out -2s infinite alternate-reverse;
+  }
+}
+
+@keyframes contact-swell {
+  from { transform: translateY(-32px); }
+  to { transform: translateY(32px); }
+}
+
+@keyframes contact-flow {
+  to { stroke-dashoffset: -180.1; }
+}
+
+@keyframes contact-drift {
+  from { transform: translate(-32%, 24%) scale(1.1); }
+  to { transform: translate(12%, -18%) scale(0.95); }
 }
 
 .contact-box h2 {
@@ -1563,7 +1659,7 @@ footer button {
   }
 
   .app.light .nav-links {
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 245, 248, 0.96);
   }
 
   .nav-links.open {
